@@ -2,68 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research by Xilin Chen and Jianlei Huang on the cubic nonlinear Schrödinger equation with a hypersurface-supported interaction.">
-  <meta name="theme-color" content="#faf9f5">
-  <title>Waves on a hypersurface · Xilin Chen</title>
+  <meta name="robots" content="noindex">
+  <title>Moved · Xilin Chen</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css">
-  
+  <link rel="canonical" href="nls.html">
+  <meta http-equiv="refresh" content="0; url=nls.html">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead wrap">
-    <a class="wordmark" href="index.html" aria-label="Xilin Chen, home"><img src="assets/mark.png" width="39" height="39" alt="">Xilin Chen<span class="wordmark-period">.</span></a>
-    <nav class="nav" aria-label="Main navigation"><a href="research.html" aria-current="page">Research</a><a href="workflow.html">Lean &amp; AI</a><a href="playground.html">Playground</a></nav>
-    <a class="scholar-button" href="https://scholar.google.com/citations?user=1OFcRwIAAAAJ&amp;hl=en"><span class="cap" aria-hidden="true"></span>Google Scholar</a>
-  </header>
-  <main id="main" class="wrap" tabindex="-1"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Notebook</a><span aria-hidden="true">/</span><span aria-current="page">Research</span></nav>
-  <article class="article">
-    <div class="article-hero">
-      <div><p class="eyebrow"><i class="shape ring"></i>Research · Analysis of PDEs</p><h1>Waves on a<br><em>hypersurface.</em></h1>
-      <p class="deck">A wave moves through space. Its nonlinear interaction takes place on a thin interface. What does that geometry allow us to prove about its evolution?</p></div>
-      <figure class="article-plate blue"><img src="assets/unit-circle.png" alt="The unit circle in the x,y plane. A short arc is highlighted to illustrate arclength measure." width="920" height="340"></figure>
-    </div>
-    <section class="publication">
-      <div class="section-key"><span class="short-rule"></span>Preprint</div>
-      <div class="reading"><p class="meta">October 2026 · arXiv:2610.32180</p>
-        <h2 class="paper-title">Well-posedness for the Cubic Nonlinear Schrödinger Equation With Nonlinearity Supported on a Hypersurface</h2>
-        <p class="authors">Xilin Chen &amp; Jianlei Huang</p>
-        <div class="actions"><a class="button primary" href="https://arxiv.org/abs/2610.32180">Read on arXiv</a><a class="ink-link" href="assets/chen-huang.bib" download>Download BibTeX</a></div>
-      </div>
-    </section>
-    <section class="text-row">
-      <div class="section-key"><span class="short-rule"></span>The result</div>
-      <div class="reading prose">
-        <p>The cubic term samples the wave on an interface Σ. In the equation below, δ<sub>Σ</sub> denotes surface measure and μ determines the sign of the interaction.</p>
-        <div class="formula" aria-label="i times the time derivative of psi plus the Laplacian of psi equals two mu times delta sub Sigma times the squared magnitude of psi times psi">i∂<sub>t</sub>ψ + Δψ = 2μδ<sub>Σ</sub> |ψ|²ψ</div>
-        <p>In two dimensions, take Σ to be a line or the unit circle. We obtain global well-posedness in H¹ for arbitrary defocusing data and for sufficiently small focusing data. The solution conserves mass and energy.</p>
-        <p>For a hyperplane in higher dimensions, tangential Sobolev regularity gives local well-posedness. On a sphere in dimensions three and above, radial H¹ data give global solutions under the same sign or smallness conditions. <a href="https://arxiv.org/html/2610.32180v1#S1">Theorems 1.2–1.4</a></p>
-      </div>
-    </section>
-    <section id="wave-note" class="text-row">
-      <div class="section-key"><span class="short-rule"></span>Model notes</div>
-      <div class="reading prose"><h2>A wave bound to a circle</h2>
-        <p>Both panels look straight down on the same <em>x,y</em> plane. The wave extends across the plane. Its cubic source is carried by the curve S¹, the unit circle <em>x</em>² + <em>y</em>² = 1.</p>
-        <div class="formula compact">i∂<sub>t</sub>ψ + Δψ = g δ<sub>S¹</sub></div>
-        <p>The figure uses the focusing sign μ = −1. At each point on S¹, the source density is <em>g</em> = −2|ψ|²ψ evaluated there. The source in a region <em>E</em> is the integral of <em>g</em> along <em>E</em> ∩ S¹ with respect to arclength. The right panel colors the real part of <em>g</em> along the circumference.</p>
-        <p>Press <strong>Play</strong> to follow one period of an exact standing wave. The two lobes in <strong>Re ψ</strong> turn as the phase advances. Switch to <strong>|ψ|²</strong> and the wave density holds still while the source’s real part keeps turning.</p>
-        <details class="mode-details"><summary>Formula and matching condition</summary>
-          <p>In polar coordinates, ψ(t,r,θ) = e<sup>i(t+θ)</sup>Q(r), with ψ(t,0) = 0. The angular mode has index one. Write A = Q(1).</p>
-          <div class="radial-formula" aria-label="Q of r equals A times I one of r over I one of one inside the unit circle and A times K one of r over K one of one outside it">
-            <span>Q(r) =</span><div><span>A I₁(r) / I₁(1)</span><span>0 ≤ r ≤ 1</span><span>A K₁(r) / K₁(1)</span><span>r &gt; 1</span></div>
-          </div>
-          <p>The modified Bessel functions give a regular interior and a decaying exterior. The two branches agree on the circle. Taking both derivatives toward increasing <em>r</em> gives Q′(1⁺) − Q′(1⁻) = −A/[I₁(1)K₁(1)]. Choosing A = [2I₁(1)K₁(1)]<sup>−1/2</sup> makes this jump exactly −2A³, the required cubic coefficient. <a href="https://dlmf.nist.gov/10.28.E2">Bessel Wronskian</a></p>
-        </details>
-        <a class="ink-link" href="index.html#circle-wave">Play with the wave</a>
-      </div>
-    </section>
-  </article>
-</main>
-  <footer class="footer wrap">
-    <div class="footer-name"><img src="assets/mark.png" width="25" height="25" alt=""><span>Xilin Chen</span><span class="footer-affiliation">Georgetown University</span></div>
-    <nav aria-label="Elsewhere"><a href="https://scholar.google.com/citations?user=1OFcRwIAAAAJ&amp;hl=en">Google Scholar</a></nav>
-  </footer>
+  <p>This page has moved: <a href="nls.html">NLS with nonlinearity supported on a hypersurface</a>.</p>
 </body>
 </html>

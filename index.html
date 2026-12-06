@@ -3,85 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Xilin Chen’s personal notebook on partial differential equations, integrable systems, AI, and Lean formalization.">
-  <meta name="theme-color" content="#faf9f5">
-  <title>Mathematics in motion · Xilin Chen</title>
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Xilin Chen is a PhD student in applied mathematics at Georgetown University, working on nonlinear dispersive PDE, integrable systems, and Lean formalization.">
+  <title>Xilin Chen</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xilin Chen">
+  <meta property="og:description" content="PhD student in applied mathematics at Georgetown University. Nonlinear dispersive PDE, integrable systems, and Lean formalization.">
+  <meta property="og:url" content="https://cxlin0418.github.io/">
+  <meta property="og:image" content="https://cxlin0418.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="A black long-haired cat lying on a woven rug">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/LMRoman10-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/circle-mode.js" defer></script>
-  <script src="assets/circle-plot.js" defer></script>
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/math.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead wrap">
-    <a class="wordmark" href="index.html" aria-label="Xilin Chen, home"><img src="assets/mark.png" width="39" height="39" alt="">Xilin Chen<span class="wordmark-period">.</span></a>
-    <nav class="nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="workflow.html">Lean &amp; AI</a><a href="playground.html">Playground</a></nav>
-    <a class="scholar-button" href="https://scholar.google.com/citations?user=1OFcRwIAAAAJ&amp;hl=en"><span class="cap" aria-hidden="true"></span>Google Scholar</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page home">
+  <header class="running-head">
+    <a href="index.html" aria-current="page">Xilin Chen</a>
+    <nav aria-label="Pages"><a href="nls.html">NLS on a hypersurface</a><a href="kdv-lean.html">KdV in Lean</a></nav>
   </header>
-  <main id="main" class="wrap" tabindex="-1">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="short-rule" aria-hidden="true"></span>A personal math notebook</p>
-      <h1 id="hero-title">Mathematics<br><em>in motion.</em></h1>
-      <p class="intro">I’m <strong>Xilin Chen</strong>. I study partial differential equations and integrable systems at Georgetown University. I’m also interested in how LLM interpretability, and Lean Formalization.</p>
-      <div class="actions"><a class="button primary" href="research.html">Explore my research</a><a class="ink-link" href="playground.html">Try a Lean puzzle</a></div>
+
+  <main id="main">
+    <div class="profile">
+      <img class="avatar" src="assets/avatar.jpg" width="480" height="480" alt="A black long-haired cat lying on a woven rug">
+      <div>
+        <h1 class="title name">Xilin Chen</h1>
+        <p class="affiliation">PhD student in applied mathematics<br>Georgetown University, Washington, DC</p>
+        <p class="links">
+          <a class="mail" href="mailto:xc243@georgetown.edu">xc243@georgetown.edu</a>
+          <a href="https://scholar.google.com/citations?user=1OFcRwIAAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://github.com/CXLin0418">GitHub</a>
+          <a href="https://x.com/poqwzxmn1209">X</a>
+        </p>
+      </div>
     </div>
-    <figure id="circle-wave" class="wave-sheet" aria-labelledby="wave-caption">
-      <div class="tape" aria-hidden="true"></div>
-      <div class="plot-paper">
-        <div class="plot-heading"><span class="plot-label">Circle-supported NLS</span><output id="time-value" for="wave-time" aria-live="off">t = 0.00</output></div>
-        <div class="plot-headings"><span>Wave on ℝ²</span><span>Cubic source on S¹</span></div>
-        <div class="plot-drawing">
-          <img class="wave-still" src="assets/circle-standing-wave.png" width="1120" height="440" alt="Two views of the x,y plane at time zero. The real part of the wave has a positive lobe on the right and a negative lobe on the left. The cubic source has the opposite signs and occupies only the unit circle.">
-          <canvas aria-label="Wave field in the plane and cubic source density along the unit circle" role="img" width="1120" height="440"></canvas>
+
+    <p class="intro">I am a PhD student in applied mathematics at Georgetown University. I study partial differential equations and integrable systems, with a focus on the well-posedness of nonlinear dispersive equations. I also write machine-checked <span class="nowrap">Lean 4</span> proofs of research-level analysis with LLM agents, and I am interested in LLM interpretability.</p>
+
+    <section class="cv-section" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div>
+        <div class="entry">
+          <p class="head"><span class="what">Georgetown University</span></p>
+          <p class="sub">PhD in Applied Mathematics, in progress</p>
+          <p class="sub">MS in Mathematics and Statistics</p>
         </div>
-        <div class="plot-scales">
-          <div><span class="scale-name" id="field-name">Re ψ</span><span id="field-low">−1.21</span><i class="color-scale" id="field-scale" aria-hidden="true"></i><span id="field-high">+1.21</span></div>
-          <div><span class="scale-name">Re g</span><span>−3.56</span><i class="color-scale" aria-hidden="true"></i><span>+3.56</span></div>
+        <div class="entry">
+          <p class="head"><span class="what">College of the Holy Cross</span></p>
+          <p class="sub">BA in Mathematics, BA in Economics</p>
         </div>
       </div>
-      <div class="wave-controls" data-wave-controls hidden>
-        <button id="wave-play" type="button" class="play-button" aria-label="Play wave animation"><span class="play-symbol" aria-hidden="true"></span><span class="play-label">Play</span></button>
-        <label for="wave-time" class="sr-only">Wave evolution time</label><input id="wave-time" type="range" min="0" max="1000" step="1" value="0" aria-valuetext="t = 0.00">
-        <fieldset class="plot-modes"><legend class="sr-only">Quantity to plot</legend><label><input type="radio" name="wave-mode" value="real" checked aria-label="Real part of the wave"><span>Re ψ</span></label><label><input type="radio" name="wave-mode" value="density" aria-label="Squared magnitude of the wave"><span>|ψ|²</span></label></fieldset>
+    </section>
+
+    <section class="cv-section" aria-labelledby="research">
+      <h2 id="research">Research</h2>
+      <div>
+        <div class="entry">
+          <p class="head"><span class="what"><em>Well-posedness for the cubic nonlinear Schrödinger equation with nonlinearity supported on a hypersurface</em></span><span class="when">2026</span></p>
+          <p class="sub">With Jianlei Huang. Preprint, <a href="https://arxiv.org/abs/2610.32180">arXiv:2610.32180</a></p>
+          <p class="desc">Global well-posedness in \(H^1(\R^2)\) when the nonlinearity lives only on a line or a circle. <a href="nls.html">Statements and a computed solution</a></p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what"><em><span class="nowrap">Lean 4</span> formalization of low-regularity orbit bounds for KdV</em></span><span class="when">2026</span></p>
+          <p class="sub">Manuscript in final revision</p>
+          <p class="desc">A machine-checked proof that KdV orbits stay bounded and equicontinuous in \(H^s(\R)\) for <span class="nowrap">\(s\ge-1.\)</span> <a href="kdv-lean.html">The theorem and how it was built</a></p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what">Research assistant with Prof. Harrop-Griffiths</span><span class="when">2023–2024</span></p>
+          <p class="desc">Physics-informed neural networks for ground-state eigenvalues of Sturm–Liouville problems.</p>
+        </div>
       </div>
-      <figcaption id="wave-caption"><span>Focusing case · g = −2|ψ|²ψ on S¹</span><a href="research.html#wave-note">Model notes</a></figcaption>
-    </figure>
-  </section>
-  <section class="desk" aria-labelledby="desk-title">
-    <h2 id="desk-title">On my desk<span class="accent">.</span></h2>
-    <div class="desk-grid">
-      <article class="entry">
-        <a class="entry-link" href="research.html">
-          <img class="entry-art" src="assets/unit-circle.png" alt="" width="920" height="340">
-          <span class="entry-kind"><i class="shape ring"></i>Research paper</span>
-          <h3>Waves on a hypersurface</h3>
-        </a>
-        <p>How does a wave in the plane evolve when its nonlinear interaction is confined to a circle?</p>
-      </article>
-      <article class="entry">
-        <a class="entry-link" href="workflow.html">
-          <img class="entry-art" src="assets/workflow.png" alt="" width="920" height="340">
-          <span class="entry-kind"><i class="shape square"></i>Lean &amp; AI</span>
-          <h3>From paper to Lean</h3>
-        </a>
-        <p>A set of workflow skills for tracing a paper argument all the way to a checked Lean declaration.</p>
-      </article>
-      <article class="entry">
-        <a class="entry-link" href="playground.html">
-          <img class="entry-art" src="assets/playground.png" alt="" width="920" height="340">
-          <span class="entry-kind"><i class="shape triangle"></i>Proof playground</span>
-          <h3>Your turn to prove it</h3>
-        </a>
-        <p>A few small Lean puzzles. Pick a tactic and watch what happens to the goal.</p>
-      </article>
-    </div>
-  </section>
-</main>
-  <footer class="footer wrap">
-    <div class="footer-name"><img src="assets/mark.png" width="25" height="25" alt=""><span>Xilin Chen</span><span class="footer-affiliation">Georgetown University</span></div>
-    <nav aria-label="Elsewhere"><a href="https://scholar.google.com/citations?user=1OFcRwIAAAAJ&amp;hl=en">Google Scholar</a></nav>
-  </footer>
+    </section>
+
+    <section class="cv-section" aria-labelledby="talks">
+      <h2 id="talks">Talks and conferences</h2>
+      <div>
+        <div class="entry">
+          <p class="head"><span class="what">AMS Fall Eastern Sectional Meeting, Washington, DC</span><span class="when">Fall 2026</span></p>
+          <p class="sub">Talk: <em>Well-posedness for the cubic NLS with nonlinearity supported on a hypersurface</em></p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what">Dispersive Integrable Equations: Pathfinders in Hamiltonian PDE</span><span class="when">Jun–Jul 2026</span></p>
+          <p class="sub">Workshop, Institut Henri Poincaré, Paris</p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what">Graduate Seminar, Georgetown University</span><span class="when">Fall 2024</span></p>
+          <p class="sub">Invited talk: <em>Principal eigenvalues on intersections of domains</em></p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what">Prairie Analysis Seminar</span><span class="when">Fall 2024</span></p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what">Spring School on Soliton Dynamics, Texas A&amp;M University</span><span class="when">Spring 2024</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="software">
+      <h2 id="software">Software</h2>
+      <div>
+        <div class="entry">
+          <p class="head"><span class="what">LLM-agent pipeline for formal mathematics</span><span class="when">2026</span></p>
+          <p class="desc">Agent skills that turn a mathematics paper into audited Lean code. <a href="https://github.com/CXLin0418/skills"><span class="tt">github.com/CXLin0418/skills</span></a></p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what">Agent Lab Console</span><span class="when">2026</span></p>
+          <p class="desc">A desktop workspace that runs Claude, Codex and Gemini as one team across three machines.</p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what">Campus task platform</span><span class="when">2026</span></p>
+          <p class="desc">A task platform for students and teachers, built with one collaborator and live in production test mode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="teaching">
+      <h2 id="teaching">Teaching</h2>
+      <div>
+        <div class="entry">
+          <p class="head"><span class="what">Lecturer, Calculus I</span><span class="when">Fall 2025–present</span></p>
+          <p class="sub">Georgetown University</p>
+        </div>
+        <div class="entry">
+          <p class="head"><span class="what">Graduate teaching assistant</span><span class="when">2023–2024</span></p>
+          <p class="sub">Graph Theory, Bayesian Statistics, Analysis I. Georgetown University</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="end-space"></div>
+
+</div>
 </body>
 </html>

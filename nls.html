@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Well-posedness for the cubic nonlinear Schrödinger equation with nonlinearity supported on a hypersurface, by Xilin Chen and Jianlei Huang: the equation, the theorems, and a computed solution.">
+  <title>NLS with nonlinearity supported on a hypersurface · Xilin Chen</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="NLS with nonlinearity supported on a hypersurface · Xilin Chen">
+  <meta property="og:description" content="Well-posedness for the cubic nonlinear Schrödinger equation with nonlinearity supported on a hypersurface, by Xilin Chen and Jianlei Huang: the equation, the theorems, and a computed solution.">
+  <meta property="og:url" content="https://cxlin0418.github.io/nls.html">
+  <meta property="og:image" content="https://cxlin0418.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="A black long-haired cat lying on a woven rug">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/LMRoman10-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/math.js"></script>
+  <script defer src="assets/nls-radial.js"></script>
+  <script defer src="assets/nls-figure.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="running-head">
+    <a href="index.html">Xilin Chen</a>
+    <nav aria-label="Pages"><a href="nls.html" aria-current="page">NLS on a hypersurface</a><a href="kdv-lean.html">KdV in Lean</a></nav>
+  </header>
+
+  <main id="main">
+    <h1 class="title">Well-posedness for the cubic nonlinear Schrödinger equation with nonlinearity supported on a hypersurface</h1>
+    <p class="byline">Xilin Chen and Jianlei Huang</p>
+    <p class="links"><a href="https://arxiv.org/abs/2610.32180">arXiv:2610.32180</a> <span>[math.AP], October 2026, 35 pages</span> <a href="assets/chen-huang.bib" download>BibTeX</a></p>
+
+    <div class="abstract">
+      <p><span class="label">Summary.</span> We study the cubic nonlinear Schrödinger equation whose nonlinear term acts only on a hypersurface \(\Sigma\subset\R^n.\) When \(\Sigma\) is a line or a circle in the plane, the equation is globally well-posed in \(H^1(\R^2)\) for all defocusing data and for small focusing data. In higher dimensions it is locally well-posed in anisotropic Sobolev spaces when \(\Sigma\) is a hyperplane, and globally well-posed in \(H^1(\R^n)\) for radial data when \(\Sigma\) is a sphere. This page states the results and shows a computed solution.</p>
+    </div>
+
+    <h2 id="equation">The equation</h2>
+    <div class="prose">
+      <p>Let \(\Sigma\subset\R^n\) be a smooth hypersurface with surface measure \(dS,\) and let \(\delta_\Sigma\) be the distribution \(\langle\delta_\Sigma,f\rangle=\int_\Sigma f\,dS.\) For \(\mu=\pm1\) consider</p>
+      \[ i\partial_t\psi+\Delta\psi=2\mu\,\delta_\Sigma\,|\psi|^2\psi \tag{NLS$_\Sigma$} \]
+      <p class="after-display">with data \(\psi(0)=\psi_0.\) The equation is defocusing for \(\mu=+1\) and focusing for \(\mu=-1.\) The wave \(\psi(t,x)\) lives on all of \(\R^n;\) only the cubic interaction is confined to \(\Sigma.\) Formally, \(\psi\) solves the free Schrödinger equation off \(\Sigma,\) is continuous across \(\Sigma,\) and its normal derivative jumps there. With \(\nu\) a unit normal to \(\Sigma\) and \(\pm\) the limits from the side \(\nu\) points into and from the other side,</p>
+      \[ \partial_\nu\psi\big|_{+}-\partial_\nu\psi\big|_{-}=2\mu\,|\psi|^2\psi\quad\text{on }\Sigma. \]
+      <p class="after-display">Solutions are understood in the Duhamel sense,</p>
+      \[ \psi(t)=e^{it\Delta}\psi_0-2i\mu\int_0^t e^{i(t-s)\Delta}\big[\delta_\Sigma\,|\psi(s)|^2\psi(s)\big]\,ds, \]
+      <p class="after-display">and the flow has two conserved quantities, the mass and the energy:</p>
+      \[ \begin{gathered} M(\psi)=\frac12\int_{\R^n}|\psi|^2\,dx,\\[.4em] E(\psi)=\frac12\int_{\R^n}|\nabla\psi|^2\,dx+\frac{\mu}{2}\int_\Sigma|\psi|^4\,dS. \end{gathered} \]
+    </div>
+
+    <h2 id="results">Results</h2>
+    <div class="prose">
+      <p>The theorems are numbered as in the paper.</p>
+      <p class="thm"><span class="head">Theorem 1.2</span> <span class="note">(the plane)</span><span class="head">.</span> Let \(\Sigma\subset\R^2\) be the line \(\{y=0\}\) or the unit circle, and let \(\psi_0\in H^1(\R^2).\) If \(\mu=+1,\) or if \(\mu=-1\) and \(\|\psi_0\|_{H^1}\) is sufficiently small, then <span class="nowrap">\((\mathrm{NLS}_\Sigma)\)</span> has a unique global solution \(\psi\in C(\R;H^1(\R^2)).\) Mass and energy are conserved, and for every \(T&gt;0\) the map \(\psi_0\mapsto\psi\in C([-T,T];H^1)\) is continuous.</p>
+      <p class="thm"><span class="head">Theorem 1.3</span> <span class="note">(hyperplanes)</span><span class="head">.</span> Let \(n\ge2,\) write \(x=(x',y)\in\R^{n-1}\times\R,\) let \(\Sigma=\{y=0\},\) and let \(s&gt;\tfrac{n-1}{2}.\) For \(\psi_0\in H^s_{x'}L^2_y\) there are a time \(T&gt;0,\) depending only on the norm of \(\psi_0,\) and a unique solution
+      \[ \psi\in C\big([-T,T];H^s_{x'}L^2_y\big)\cap L^4\big([-T,T];H^s_{x'}C_{0,y}\big). \]
+      The mass is conserved and the map from data to solution is Lipschitz.</p>
+      <p class="thm"><span class="head">Theorem 1.4</span> <span class="note">(spheres)</span><span class="head">.</span> Let \(n\ge3,\) let \(\Sigma=\mathbb{S}^{n-1},\) and let \(\psi_0\in H^1(\R^n)\) be radial. If \(\mu=+1,\) or if \(\mu=-1\) and \(\|\psi_0\|_{H^1}\) is sufficiently small, then <span class="nowrap">\((\mathrm{NLS}_\Sigma)\)</span> has a unique global radial solution \(\psi\in C(\R;H^1(\R^n)),\) and mass and energy are conserved.</p>
+      <p class="remark"><span class="head">On the proofs.</span> We replace \(\delta_\Sigma\) by a mollified measure \(\rho^\varepsilon_\Sigma\) and pass to the limit \(\varepsilon\to0.\) The conservation laws give bounds in \(H^1\) that are uniform in \(\varepsilon,\) by a bootstrap when the data are small and focusing. The limit and its uniqueness rest on trace estimates such as \(H^{3/4}(\R^2)\to L^4(\Sigma)\) and on dispersive estimates adapted to \(\Sigma{:}\) anisotropic ones for the line, and a weighted one for the circle. Theorem 1.3 is proved by a contraction argument with anisotropic Strichartz estimates.</p>
+    </div>
+
+    <h2 id="figure">A computed solution</h2>
+    <div class="prose">
+      <p>Figure 1 takes \(\Sigma\) to be the unit circle in \(\R^2\) and solves <span class="nowrap">\((\mathrm{NLS}_\Sigma)\)</span> three times from the same radial data \(\psi_0(x)=a\,e^{-|x|^2/2}{:}\) focusing, free (\(\mu=0,\) the linear Schrödinger flow), and defocusing. For radial \(\psi\) the equation is one-dimensional,</p>
+      \[ \begin{gathered} i\partial_t\psi+\partial_r^2\psi+\tfrac1r\,\partial_r\psi=0\quad(r\ne1),\\[.3em] \partial_r\psi(t,1^+)-\partial_r\psi(t,1^-)=2\mu\,|\psi(t,1)|^2\,\psi(t,1), \end{gathered} \]
+      <p class="after-display">and the corner of each profile at \(r=1\) is this jump. When \(a\) is small the three solutions nearly coincide. As \(a\) grows the sign of \(\mu\) matters: the focusing solution concentrates on \(\Sigma,\) and the defocusing one is depleted there.</p>
+    </div>
+
+    <figure class="fig" id="figure-1">
+      <img class="fig-still" src="assets/nls-radial.png" width="1480" height="1316" alt="Three views of the plane and a graph of radial profiles at time t = 1, for data of amplitude a = 1.4. The focusing solution has a sharp peak on the unit circle, the free solution is a smooth spreading bump, and the defocusing solution dips at the unit circle.">
+      <div class="fig-live" data-nls-figure hidden>
+        <div class="fig-panels">
+          <div class="fig-panel"><canvas data-field="focusing" role="img" aria-label="Modulus of the focusing solution in the plane, with the unit circle dashed"></canvas><p><i class="key focusing"></i>focusing, <span class="nowrap">\(\mu=-1\)</span></p></div>
+          <div class="fig-panel"><canvas data-field="free" role="img" aria-label="Modulus of the free solution in the plane, with the unit circle dashed"></canvas><p><i class="key free"></i>free, <span class="nowrap">\(\mu=0\)</span></p></div>
+          <div class="fig-panel"><canvas data-field="defocusing" role="img" aria-label="Modulus of the defocusing solution in the plane, with the unit circle dashed"></canvas><p><i class="key defocusing"></i>defocusing, <span class="nowrap">\(\mu=+1\)</span></p></div>
+        </div>
+        <div class="fig-scale"><span>\(|\psi(t,x)|\)</span><span>0</span><i></i><span data-scale-top>1.61</span></div>
+        <canvas class="fig-profile" data-profile role="img" aria-label="Radial profiles of the modulus of the three solutions for r between 0 and 4. The unit circle is marked at r = 1."></canvas>
+        <p class="fig-readout" data-readout aria-hidden="true"></p>
+        <div class="fig-controls">
+          <button type="button" class="box" data-play>Play</button>
+          <label><span class="var"><i>t</i> = <output data-time-out>1.00</output></span><input type="range" data-time min="0" max="300" step="1" value="100" aria-label="Time"></label>
+          <label><span class="var"><i>a</i> = <output data-amplitude-out>1.40</output></span><input type="range" data-amplitude min="0.2" max="1.4" step="0.05" value="1.4" aria-label="Amplitude a of the data"></label>
+        </div>
+        <div class="table-wrap">
+          <table class="rules">
+            <thead><tr><th scope="col"><span class="sr-only">Solution</span></th><th scope="col">\(M(\psi)\)</th><th scope="col">\(\tfrac12\|\nabla\psi\|_{L^2}^2\)</th><th scope="col">\(\tfrac{\mu}{2}\int_\Sigma|\psi|^4\,dS\)</th><th scope="col">\(E(\psi)\)</th></tr></thead>
+            <tbody>
+              <tr data-row="focusing"><th scope="row">focusing</th><td></td><td></td><td></td><td></td></tr>
+              <tr data-row="free"><th scope="row">free</th><td></td><td></td><td></td><td></td></tr>
+              <tr data-row="defocusing"><th scope="row">defocusing</th><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption><span class="label">Figure 1.</span> Radial solutions of <span class="nowrap">\((\mathrm{NLS}_\Sigma)\)</span> in \(\R^2,\) with \(\Sigma\) the unit circle and data \(\psi_0(x)=a\,e^{-|x|^2/2}.\) Above: \(|\psi(t,x)|\) on \([-3,3]^2,\) with \(\Sigma\) dashed. Below: the profiles \(|\psi(t,r)|,\) with \(\psi_0\) dotted. The table gives the mass, the two parts of the energy, and the energy at the time shown.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <details class="method">
+        <summary>How the figure is computed</summary>
+        <p>The radial equation is discretized by finite volumes on the grid \(r_j=jh,\) which has a node on the circle. The measure \(\delta_\Sigma\) is not smoothed: the cubic term enters only the balance of the cell at \(r=1,\) which is the jump condition above. Time stepping is the implicit midpoint rule, with the cubic term averaged so that the discrete mass and energy are conserved exactly. In the table they stay fixed to the digits shown while the two parts of the energy trade against each other.</p>
+        <p>Here \(h=0.02\) and \(\Delta t=0.002\) on \(0\le r\le60.\) The scheme reproduces the free Gaussian solution and an explicit standing wave \(e^{it}Q(r)\) of the focusing equation with second-order convergence, and refining to \(h=0.005,\) \(\Delta t=0.0005\) moves the curves by less than 1% of the vertical range. The solver is <a href="assets/nls-radial.js"><code>assets/nls-radial.js</code></a>.</p>
+      </details>
+    </div>
+
+    <h2 id="talks">Talks</h2>
+    <ul class="cv">
+      <li><span>AMS Fall Eastern Sectional Meeting, Washington, DC</span><span class="when">Fall 2026</span></li>
+    </ul>
+
+    <h2 class="plain" id="references">References</h2>
+    <ol class="refs small">
+      <li>X. Chen and J. Huang, <em>Well-posedness for the cubic nonlinear Schrödinger equation with nonlinearity supported on a hypersurface</em>, preprint (2026), <a href="https://arxiv.org/abs/2610.32180">arXiv:2610.32180</a>.</li>
+    </ol>
+  </main>
+
+  <footer class="addresses">
+    <p class="place">Georgetown University, Washington, DC</p>
+    <p class="mail"><em>Email address</em>: <a href="mailto:xc243@georgetown.edu">xc243@georgetown.edu</a></p>
+  </footer>
+</div>
+</body>
+</html>

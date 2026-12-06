@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A Lean 4 formalization of low-regularity orbit bounds for the KdV equation, by Xilin Chen: the theorem, the conserved quantity behind it, and the agent pipeline that wrote the proofs.">
+  <title>KdV orbit bounds in Lean 4 · Xilin Chen</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="KdV orbit bounds in Lean 4 · Xilin Chen">
+  <meta property="og:description" content="A Lean 4 formalization of low-regularity orbit bounds for the KdV equation, by Xilin Chen: the theorem, the conserved quantity behind it, and the agent pipeline that wrote the proofs.">
+  <meta property="og:url" content="https://cxlin0418.github.io/kdv-lean.html">
+  <meta property="og:image" content="https://cxlin0418.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="A black long-haired cat lying on a woven rug">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/LMRoman10-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="running-head">
+    <a href="index.html">Xilin Chen</a>
+    <nav aria-label="Pages"><a href="nls.html">NLS on a hypersurface</a><a href="kdv-lean.html" aria-current="page">KdV in Lean</a></nav>
+  </header>
+
+  <main id="main">
+    <h1 class="title">A Lean 4 formalization of low-regularity orbit bounds for KdV</h1>
+    <p class="byline">Xilin Chen</p>
+    <p class="links"><span>Manuscript in final revision, 2026</span></p>
+
+    <div class="abstract">
+      <p><span class="label">Summary.</span> This project is a machine-checked proof, in <span class="nowrap">Lean 4</span>, of the low-regularity a priori theory for the Korteweg–de Vries equation after Killip, Vişan and Zhang: for \(s\ge-1,\) the orbits of bounded, equicontinuous sets of initial data in \(H^s(\R)\) remain bounded and equicontinuous in \(H^s\) for all time. The proofs were written by LLM agents working through a pipeline that I designed, and the formal statements have passed a full human review.</p>
+    </div>
+
+    <h2 id="theorem">The theorem</h2>
+    <div class="prose">
+      <p>The Korteweg–de Vries equation for a real function \(q(t,x)\) on the line is</p>
+      \[ \frac{d}{dt}\,q=-q'''+6\,q\,q'. \tag{KdV} \]
+      <p class="thm"><span class="head">Theorem</span> <span class="note">(after [1, 2])</span><span class="head">.</span> Let \(s\ge-1\) and let \(Q\subset H^s(\R)\) be bounded and equicontinuous. Then the set of all states reached from \(Q\) under the KdV flow,
+      \[ \{\,q(t):\ q(0)\in Q,\ t\in\R\,\}, \]
+      is bounded and equicontinuous in \(H^s(\R).\)</p>
+      <p class="noindent">Here \(Q\) is <em>equicontinuous</em> if translation acts continuously on it, uniformly: \(\sup_{q\in Q}\|q(\cdot+h)-q\|_{H^s}\to0\) as \(h\to0.\) For a bounded set this says that the Fourier tails \(\int_{|\xi|\ge\kappa}(1+\xi^2)^s\,|\hat q(\xi)|^2\,d\xi\) tend to zero as \(\kappa\to\infty,\) uniformly on \(Q.\) The theorem therefore says that the flow cannot move a fixed amount of \(H^s\) norm to arbitrarily high frequencies, however long it runs.</p>
+    </div>
+
+    <h2 id="core">The conserved quantity</h2>
+    <div class="prose">
+      <p>The proof runs through one conserved quantity for each frequency scale. For \(\kappa&gt;0\) let \(R_0=(-\partial_x^2+\kappa^2)^{-1},\) and define the perturbation determinant</p>
+      \[ \begin{aligned} \alpha(\kappa;q)&=-\log\det\nolimits_2\!\Big(1+\sqrt{R_0}\,q\,\sqrt{R_0}\Big)\\ &=\sum_{\ell\ge2}\frac{(-1)^{\ell}}{\ell}\,\tr\Big\{\big(\sqrt{R_0}\,q\,\sqrt{R_0}\big)^{\ell}\Big\}. \end{aligned} \]
+      <p class="after-display">Its first term is</p>
+      \[ \frac12\,\big\|\sqrt{R_0}\,q\,\sqrt{R_0}\big\|_{\mathrm{HS}}^2=\frac{1}{2\kappa}\int_{\R}\frac{|\hat q(\xi)|^2}{\xi^2+4\kappa^2}\,d\xi, \]
+      <p class="after-display">which is why \(\alpha(\kappa;q)\) measures the size of \(q\) in \(H^{-1}\) at frequency scale \(\kappa.\) The equation (KdV) is the Hamiltonian flow of</p>
+      \[ H_{\mathrm{KdV}}(q)=\int_{\R}\tfrac12\,q'(x)^2+q(x)^3\,dx \]
+      <p class="after-display">with respect to the Poisson bracket</p>
+      \[ \{F,G\}=\int_{\R}\frac{\delta F}{\delta q}(x)\,\Big(\frac{\delta G}{\delta q}\Big)'(x)\,dx. \]
+      <p class="after-display">The analytic core of the Lean development is the identity</p>
+      \[ \{\alpha(\kappa;\cdot\,),\,H_{\mathrm{KdV}}\}=0, \]
+      <p class="after-display">together with the proof that \(\alpha(\kappa;q(t))\) is then constant in time. Conservation at every \(\kappa\) controls \(q(t)\) at every frequency scale, uniformly in time, and the bounds and the equicontinuity in \(H^s\) follow from it.</p>
+    </div>
+
+    <h2 id="pipeline">How the proof was built</h2>
+    <div class="prose">
+      <p>The Lean code was written by LLM coding agents following a fixed sequence of five stages. Each stage is a reusable skill, and the skills are on GitHub at <a href="https://github.com/CXLin0418/skills"><span class="tt">CXLin0418/skills</span></a>.</p>
+      <ol class="steps">
+        <li><em>Source extraction.</em> Record the paper version, the theorem label, the hypotheses and the exact conclusion. Where the paper skips an inference, mark the gap and keep the proposed repair visible.</li>
+        <li><em>Theorem specification.</em> Write the target statement in Lean before proving it, and check its types against the project’s pinned versions of Lean and Mathlib.</li>
+        <li><em>Dependency-DAG planning.</em> Trace each supporting result to the step that uses it, so that every obligation has a place in the argument and a place in the code.</li>
+        <li><em>Implementation.</em> Prove one obligation whose prerequisites are ready, reading Lean’s goal after each step.</li>
+        <li><em>Source-alignment audit.</em> Compare each finished declaration and its assumptions with the recorded target, and inspect its axiom dependencies.</li>
+      </ol>
+      <p class="noindent">A compiler checks the theorem that was written. It does not check that this is the theorem the paper meant, and the last stage exists to close that gap: every formal statement traces back to its source. The <code>$workflow</code> skill coordinates the run, and two companion skills, <code>paper-extract</code> and <code>paper-target</code>, reconstruct the paper’s argument and locate the declarations a project can already use.</p>
+      <p class="remark"><span class="head">Remark.</span> If you have not used Lean, the <a href="playground.html">proof playground</a> has three small goals to close by choosing tactics.</p>
+    </div>
+
+    <h2 id="status">Status</h2>
+    <div class="prose">
+      <p>The manuscript is in final revision. I am now extending the formalization to the periodic case.</p>
+    </div>
+
+    <h2 class="plain" id="references">References</h2>
+    <ol class="refs small">
+      <li>R. Killip and M. Vişan, <em>KdV is well-posed in \(H^{-1}\)</em>, Ann. of Math. (2) <strong>190</strong> (2019), no. 1, 249–305. <a href="https://arxiv.org/abs/1802.04851">arXiv:1802.04851</a>.</li>
+      <li>R. Killip, M. Vişan and X. Zhang, <em>Low regularity conservation laws for integrable PDE</em>, Geom. Funct. Anal. <strong>28</strong> (2018), no. 4, 1062–1090. <a href="https://arxiv.org/abs/1708.05362">arXiv:1708.05362</a>.</li>
+    </ol>
+  </main>
+
+  <footer class="addresses">
+    <p class="place">Georgetown University, Washington, DC</p>
+    <p class="mail"><em>Email address</em>: <a href="mailto:xc243@georgetown.edu">xc243@georgetown.edu</a></p>
+  </footer>
+</div>
+</body>
+</html>
